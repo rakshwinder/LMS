@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+/* ─── Tailwind v4: class-based dark mode ──────────────────────────────────── */
+@variant dark (&:where(.dark, .dark *));
+
+:root {
+  --app-header-height: 136px;
+
+  /* Global Background Colors */
+  --background: #ffffff;
+  --foreground: #111827; /* main readable text */
+
+  /* Cards & Containers */
+  --card: #ffffff;
+  --card-foreground: #111827;
+
+  /* Subtitle/Muted text & Backgrounds */
+  --muted: #f3f4f6;
+  --muted-foreground: #6b7280;
+
+  --border: #e5e7eb;
+
+  /* Primary Theme Color - Buttons, Tabs, Interactions */
+  --primary: #4f46e5;
+  --primary-foreground: #ffffff;
+
+  /* Secondary Semantic (usually maps to muted or subtle interactive) */
+  --secondary: #6b7280;
+  --secondary-foreground: #ffffff;
+
+  /* Status Colors */
+  --success: #10b981;
+  --success-foreground: #ffffff;
+
+  --danger: #dc2626;
+  --danger-foreground: #ffffff;
+}
+
+.dark {
+  /* Global Background Colors */
+  --background: transparent;
+  --foreground: #f3f4f6; /* main readable text */
+
+  /* Cards & Containers */
+  --card: #111111;
+  --card-foreground: #f3f4f6;
+
+  /* Subtitle/Muted text & Backgrounds */
+  --muted: #222222;
+  --muted-foreground: #9ca3af;
+
+  --border: #333333;
+
+  /* Primary Theme Color */
+  --primary: #4f46e5;
+  --primary-foreground: #ffffff;
+
+  --secondary: #9ca3af;
+  --secondary-foreground: #ffffff;
+
+  /* Status Colors */
+  --success: #10b981;
+  --success-foreground: #ffffff;
+
+  --danger: #dc2626;
+  --danger-foreground: #ffffff;
+}
+
+/* ─── Custom design tokens ────────────────────────────────────────────────── */
+@theme {
+  /* Semantic Variables (Theming) */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+
+  --font-family-sans: 'Inter', Arial, sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', Arial, sans-serif;
+    @apply bg-background text-foreground transition-colors duration-200;
+  }
+
+  * {
+    @apply border-border;
+  }
+}
+
+/* ─── Custom scrollbar — OUTSIDE @layer so pseudo-elements work ──────────── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--border);
+  border-radius: 99px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--primary);
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* ─── Animations & utilities ──────────────────────────────────────────────── */
+@layer utilities {
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.5s ease-out;
+  }
+
+  .card-hover {
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+  }
+
+  .card-hover:hover {
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    transform: translateY(-1px);
+  }
+}
